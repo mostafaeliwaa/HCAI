@@ -1,0 +1,9 @@
+streamlit
+gtts
+Pillow
+pytesseract
+torch
+transformers
+pdfplumber
+python-docx
+python-pptx

@@ -29,15 +29,18 @@ except ImportError:
 
 # --- TESSERACT PATH FIX: CRITICAL FOR OCR ---
 try:
-    # ⚠️ ACTION REQUIRED: CHANGE THIS PATH! 
-    # Find your tesseract.exe path (e.g., C:\Program Files\Tesseract-OCR\tesseract.exe)
-    # If running on Linux/Cloud, the default '/usr/bin/tesseract' is often correct.
-    tesseract_path = r'C:\Program Files\Tesseract-OCR\tesseract.exe'  # <--- SET YOUR EXACT WINDOWS PATH HERE
+    # CLOUD PATH: This is the correct location for tesseract installed via packages.txt
+    tesseract_path = r'/usr/bin/tesseract' 
+    
+    # LOCAL WINDOWS PATH: Uncomment and set if running on your local Windows machine for testing
+    # if os.name == 'nt': 
+    #     tesseract_path = r'C:\Program Files\Tesseract-OCR\tesseract.exe' 
     
     if tesseract_path and os.path.exists(tesseract_path):
         pytesseract.pytesseract.tesseract_cmd = tesseract_path
-    elif os.name == 'nt':
-         st.warning("OCR Warning: Tesseract path is likely incorrect. Please edit app.py to set the path.")
+    elif os.name != 'nt':
+        # Provide a specific warning for the cloud context if the path check fails (though it shouldn't once packages.txt is deployed)
+        st.warning("OCR Warning: Tesseract program path is not confirmed. Ensure 'packages.txt' is deployed.")
     
 except Exception:
     pass 
