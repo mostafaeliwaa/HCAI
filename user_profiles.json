@@ -1,0 +1,10 @@
+{
+    "eliwa": {
+        "font": "Arial",
+        "size": 18,
+        "lspace": 0,
+        "wspace": 0.1,
+        "lineh": 1.5,
+        "colors": "Black on Cream"
+    }
+}
